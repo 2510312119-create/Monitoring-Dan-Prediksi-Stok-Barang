@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-4 text-center text-primary"><%= item ? 'Update Barang' : 'Input Analisis Baru' %></h4>
+            <form action="<%= item ? '/update/'+item.id : '/predict' %>" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nama Barang</label>
+                    <input type="text" name="name" class="form-control" value="<%= item ? item.name : '' %>" required>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-bold">Stok Sekarang</label>
+                        <input type="number" name="stock" class="form-control" value="<%= item ? item.stock : '' %>" required>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-bold">Unggah Foto</label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Permintaan Per Tahun (Demand)</label>
+                    <input type="number" name="demand" class="form-control" value="<%= item ? item.demand : '' %>" required>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <label class="form-label fw-bold">Biaya Pesan (Rp)</label>
+                        <input type="number" name="order_cost" class="form-control" value="<%= item ? item.orderCost : '' %>" required>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-bold">Biaya Simpan (Rp)</label>
+                        <input type="number" name="holding_cost" class="form-control" value="<%= item ? item.holdingCost : '' %>" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow">HITUNG & SIMPAN DATA</button>
+            </form>
+        </div>
+    </div>
+</div>
